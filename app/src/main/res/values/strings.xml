@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Orellana 360</string>
-    <string name="splash_subtitle">Amazonía Sostenible</string>
     <string name="nav_home">Inicio</string>
     <string name="nav_tourism">Atractivos</string>
     <string name="nav_biodiversity">Biodiversidad</string>
     <string name="nav_communities">Comunidades</string>
-    <string name="home_title">ORELLANA 360°</string>
     <string name="home_search">Buscar atractivo…</string>
     <string name="tourism_title">Atractivos Turísticos</string>
     <string name="filter_all">Todos</string>

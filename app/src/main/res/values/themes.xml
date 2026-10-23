@@ -14,6 +14,7 @@
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
+    <!-- Tema de arranque de MainActivity; en Android 12+ se amplía en values-v31 -->
     <style name="Theme.Orellana360.Splash" parent="Theme.Orellana360">
         <item name="android:windowBackground">@color/splash_bg</item>
     </style>
