@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "ILA KUCHA",
+    "description": "Sitio potencial turístico de la provincia de Orellana registrado en el proyecto Orellana 360. Su nombre en kichwa hace referencia a una laguna (kucha). Información pendiente de validación en campo.",
+    "category": "Río",
+    "location": "Provincia de Orellana",
+    "distance": "Por definir",
+    "rating": 0.0,
+    "imageFolder": "ila_kucha",
+    "latitude": -0.4625,
+    "longitude": -76.9875,
+    "coordinatesVerified": false,
+    "activities": [
+      "Actividad 1 (por confirmar): Información pendiente de validación en campo.",
+      "Actividad 2 (por confirmar): Información pendiente de validación en campo.",
+      "Actividad 3 (por confirmar): Información pendiente de validación en campo."
+    ],
+    "biodiversity": [
+      "Flora asociada: Información pendiente de validación en campo.",
+      "Fauna asociada: Información pendiente de validación en campo.",
+      "Ecosistema y estado de conservación: Información pendiente de validación en campo."
+    ],
+    "culture": "Valor cultural y comunidad asociada al sitio. Información pendiente de validación en campo.",
+    "howToGet": "Ruta de acceso desde Francisco de Orellana (Coca), tipo de vía, medio de transporte y tiempo estimado. Información pendiente de validación en campo.",
+    "services": [
+      "Guianza: Información pendiente de validación en campo.",
+      "Alimentación: Información pendiente de validación en campo.",
+      "Señalización y seguridad: Información pendiente de validación en campo."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "ISHPINGO PAKCHA",
+    "description": "Sitio potencial turístico de la provincia de Orellana registrado en el proyecto Orellana 360. Su nombre en kichwa hace referencia a una cascada (pakcha). Información pendiente de validación en campo.",
+    "category": "Río",
+    "location": "Provincia de Orellana",
+    "distance": "Por definir",
+    "rating": 0.0,
+    "imageFolder": "ishpingo_pakcha",
+    "latitude": -0.481,
+    "longitude": -76.952,
+    "coordinatesVerified": false,
+    "activities": [
+      "Actividad 1 (por confirmar): Información pendiente de validación en campo.",
+      "Actividad 2 (por confirmar): Información pendiente de validación en campo.",
+      "Actividad 3 (por confirmar): Información pendiente de validación en campo."
+    ],
+    "biodiversity": [
+      "Flora asociada: Información pendiente de validación en campo.",
+      "Fauna asociada: Información pendiente de validación en campo.",
+      "Ecosistema y estado de conservación: Información pendiente de validación en campo."
+    ],
+    "culture": "Valor cultural y comunidad asociada al sitio. Información pendiente de validación en campo.",
+    "howToGet": "Ruta de acceso desde Francisco de Orellana (Coca), tipo de vía, medio de transporte y tiempo estimado. Información pendiente de validación en campo.",
+    "services": [
+      "Guianza: Información pendiente de validación en campo.",
+      "Alimentación: Información pendiente de validación en campo.",
+      "Señalización y seguridad: Información pendiente de validación en campo."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Cavernas de Guami",
+    "description": "Sistema de cavernas identificado como sitio potencial turístico de la provincia de Orellana dentro del proyecto Orellana 360. Información pendiente de validación en campo.",
+    "category": "Bosque",
+    "location": "Provincia de Orellana",
+    "distance": "Por definir",
+    "rating": 0.0,
+    "imageFolder": "cavernas_guami",
+    "latitude": -0.44,
+    "longitude": -77.025,
+    "coordinatesVerified": false,
+    "activities": [
+      "Actividad 1 (por confirmar): Información pendiente de validación en campo.",
+      "Actividad 2 (por confirmar): Información pendiente de validación en campo.",
+      "Actividad 3 (por confirmar): Información pendiente de validación en campo."
+    ],
+    "biodiversity": [
+      "Flora asociada: Información pendiente de validación en campo.",
+      "Fauna asociada: Información pendiente de validación en campo.",
+      "Ecosistema y estado de conservación: Información pendiente de validación en campo."
+    ],
+    "culture": "Valor cultural y comunidad asociada al sitio. Información pendiente de validación en campo.",
+    "howToGet": "Ruta de acceso desde Francisco de Orellana (Coca), tipo de vía, medio de transporte y tiempo estimado. Información pendiente de validación en campo.",
+    "services": [
+      "Guianza: Información pendiente de validación en campo.",
+      "Alimentación: Información pendiente de validación en campo.",
+      "Señalización y seguridad: Información pendiente de validación en campo."
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Complejo turístico El Cristal",
+    "description": "Complejo turístico registrado como sitio potencial de la provincia de Orellana dentro del proyecto Orellana 360. Información pendiente de validación en campo.",
+    "category": "Cultural",
+    "location": "Provincia de Orellana",
+    "distance": "Por definir",
+    "rating": 0.0,
+    "imageFolder": "complejo_el_cristal",
+    "latitude": -0.493,
+    "longitude": -77.008,
+    "coordinatesVerified": false,
+    "activities": [
+      "Actividad 1 (por confirmar): Información pendiente de validación en campo.",
+      "Actividad 2 (por confirmar): Información pendiente de validación en campo.",
+      "Actividad 3 (por confirmar): Información pendiente de validación en campo."
+    ],
+    "biodiversity": [
+      "Flora asociada: Información pendiente de validación en campo.",
+      "Fauna asociada: Información pendiente de validación en campo.",
+      "Ecosistema y estado de conservación: Información pendiente de validación en campo."
+    ],
+    "culture": "Valor cultural y comunidad asociada al sitio. Información pendiente de validación en campo.",
+    "howToGet": "Ruta de acceso desde Francisco de Orellana (Coca), tipo de vía, medio de transporte y tiempo estimado. Información pendiente de validación en campo.",
+    "services": [
+      "Guianza: Información pendiente de validación en campo.",
+      "Alimentación: Información pendiente de validación en campo.",
+      "Señalización y seguridad: Información pendiente de validación en campo."
+    ]
+  }
+]

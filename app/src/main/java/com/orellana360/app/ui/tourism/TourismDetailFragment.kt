@@ -17,7 +17,7 @@ import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.tabs.TabLayout
 import com.orellana360.app.R
-import com.orellana360.app.data.SampleData
+import com.orellana360.app.data.TourismRepository
 import com.orellana360.app.databinding.FragmentTourismDetailBinding
 import com.orellana360.app.model.Attraction
 import com.orellana360.app.util.FavoritesManager
@@ -51,7 +51,7 @@ class TourismDetailFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         attractionId = arguments?.getInt("attractionId", -1) ?: -1
-        val attraction = SampleData.attractions.find { it.id == attractionId }
+        val attraction = TourismRepository.attraction(requireContext(), attractionId)
 
         binding.toolbar.setNavigationOnClickListener {
             findNavController().navigateUp()
@@ -234,7 +234,7 @@ class TourismDetailFragment : Fragment() {
             binding.etReviewComment.text = null
             updateReviewSummary()
 
-            val attraction = SampleData.attractions.find { it.id == attractionId }
+            val attraction = TourismRepository.attraction(requireContext(), attractionId)
             if (attraction != null) {
                 binding.tvDetailRating.text =
                     RatingsManager.labelFor(attraction.id, attraction.rating)

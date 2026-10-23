@@ -2,7 +2,7 @@
 
 Información que la app **no tiene** o que **falta verificar**. No se debe inventar: se completa con el levantamiento de campo o con fuentes oficiales.
 
-## Atractivos turísticos (`app/src/main/java/com/orellana360/app/data/SampleData.kt`)
+## Atractivos turísticos (`app/src/main/assets/data/attractions.json`)
 
 | Sitio | Qué falta |
 |---|---|
@@ -10,7 +10,7 @@ Información que la app **no tiene** o que **falta verificar**. No se debe inven
 | Todos | **Coordenadas GPS reales.** Las actuales son provisionales (`coordinatesVerified = false`), y la app muestra "Ubicación aproximada". |
 | Complejo turístico El Cristal | Confirmar el cantón. La suposición es Francisco de Orellana (Comunidad El Cristal, parroquia García Moreno), pero no se encontró una fuente sobre el complejo en sí. |
 
-## Comunidades
+## Comunidades (`app/src/main/assets/data/communities.json`)
 
 | Comunidad | Qué falta |
 |---|---|
@@ -19,7 +19,7 @@ Información que la app **no tiene** o que **falta verificar**. No se debe inven
 | Comunidad Shuar | Revisar con la comunidad la frase "tradición guerrera", que puede leerse como estereotipo. |
 | Todas (Waorani, Shuar, Kichwa) | Validar con cada comunidad la descripción, las distancias, las etiquetas y las actividades. Hoy no hay una fuente registrada. |
 
-## Biodiversidad
+## Biodiversidad (`app/src/main/assets/data/species.json`)
 
 | Especie | Qué falta |
 |---|---|

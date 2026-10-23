@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.orellana360.app.R
-import com.orellana360.app.data.SampleData
+import com.orellana360.app.data.TourismRepository
 import com.orellana360.app.databinding.FragmentMapBinding
 import com.orellana360.app.model.Attraction
 import org.osmdroid.config.Configuration
@@ -64,7 +64,7 @@ class MapFragment : Fragment() {
             )
         }
 
-        val sites = SampleData.attractions.filter { it.latitude != 0.0 || it.longitude != 0.0 }
+        val sites = TourismRepository.attractions(requireContext()).filter { it.latitude != 0.0 || it.longitude != 0.0 }
         sites.forEach { addMarker(it) }
         if (sites.any { !it.coordinatesVerified }) {
             binding.tvMapHint.setText(R.string.map_hint_unverified)

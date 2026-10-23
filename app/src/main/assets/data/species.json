@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Loro Amazónico",
+    "scientificName": "Amazona ochrocephala",
+    "description": "Especie emblemática de la Amazonía ecuatoriana. Se encuentra en bordes de bosque y áreas riparias del cantón Francisco de Orellana. Conocido por su llamativo plumaje amarillo y verde.",
+    "status": "Vulnerable",
+    "habitat": "Bosque tropical",
+    "sightings": 142,
+    "altitude": "250 m"
+  },
+  {
+    "id": 2,
+    "name": "Jaguar",
+    "scientificName": "Panthera onca",
+    "description": "El felino más grande de América. Depredador tope en los ecosistemas amazónicos de Orellana. Símbolo de poder y equilibrio en la selva.",
+    "status": "Casi Amenazado",
+    "habitat": "Bosque denso",
+    "sightings": 28,
+    "altitude": "300 m"
+  },
+  {
+    "id": 3,
+    "name": "Ceibo",
+    "scientificName": "Ceiba pentandra",
+    "description": "Árbol emblemático de la Amazonía, de hasta 70 metros de altura. Sagrado para las culturas amazónicas. Su copa alberga una gran diversidad de fauna.",
+    "status": "Protegido",
+    "habitat": "Bosque húmedo",
+    "sightings": 210,
+    "altitude": "200 m"
+  }
+]

@@ -8,7 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.fragment.app.Fragment
-import com.orellana360.app.data.SampleData
+import com.orellana360.app.data.TourismRepository
 import com.orellana360.app.databinding.FragmentBiodiversityBinding
 
 class BiodiversityFragment : Fragment() {
@@ -31,14 +31,14 @@ class BiodiversityFragment : Fragment() {
 
         adapter = BiodiversityAdapter()
         binding.rvSpecies.adapter = adapter
-        adapter.submitList(SampleData.species)
+        adapter.submitList(TourismRepository.species(requireContext()))
 
         binding.searchEdit.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable?) {
                 val query = s?.toString() ?: ""
-                val filtered = SampleData.species.filter { species ->
+                val filtered = TourismRepository.species(requireContext()).filter { species ->
                     query.isEmpty() ||
                             species.name.lowercase().contains(query.lowercase()) ||
                             species.scientificName.lowercase().contains(query.lowercase())

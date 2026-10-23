@@ -12,7 +12,7 @@ import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.chip.Chip
 import com.orellana360.app.R
-import com.orellana360.app.data.SampleData
+import com.orellana360.app.data.TourismRepository
 import com.orellana360.app.databinding.FragmentTourismBinding
 import com.orellana360.app.model.Attraction
 
@@ -43,7 +43,7 @@ class TourismFragment : Fragment() {
         }
 
         binding.rvAttractions.adapter = adapter
-        adapter.submitList(SampleData.attractions)
+        adapter.submitList(TourismRepository.attractions(requireContext()))
 
         setupSearch()
         setupFilters()
@@ -80,7 +80,7 @@ class TourismFragment : Fragment() {
     }
 
     private fun filterData(query: String) {
-        val filtered = SampleData.attractions.filter { attraction ->
+        val filtered = TourismRepository.attractions(requireContext()).filter { attraction ->
             val matchesQuery = query.isEmpty() ||
                     attraction.name.lowercase().contains(query.lowercase()) ||
                     attraction.description.lowercase().contains(query.lowercase())
