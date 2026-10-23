@@ -15,6 +15,7 @@ Información que la app **no tiene** o que **falta verificar**. No se debe inven
 
 | Comunidad | Qué falta |
 |---|---|
+| Todas (Waorani, Shuar, Kichwa) | **Asignar el cantón** (`cantonId` en `communities.json`). Hoy es `null` porque los datos solo dicen "Yasuní", "Vía Auca" y "Río Napo", que abarcan más de un cantón. Hasta que se asigne, no aparecen en ninguna pantalla de cantón. |
 | Comunidad Shuar | **Verificar la ubicación "Vía Auca"**. Está marcada en la app como "(por verificar)". |
 | Comunidad Shuar | Se **quitó** la mención "el arte de la reducción de cabezas (tsantsa)" por su tono folclórico. Si se quiere hablar de la tsantsa, hay que redactarla con la comunidad y con contexto cultural respetuoso. |
 | Comunidad Shuar | Revisar con la comunidad la frase "tradición guerrera", que puede leerse como estereotipo. |

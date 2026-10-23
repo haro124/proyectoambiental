@@ -78,6 +78,7 @@ object TourismRepository {
         id = json.getInt("id"),
         name = json.getString("name"),
         description = json.getString("description"),
+        cantonId = json.optString("cantonId").takeUnless { json.isNull("cantonId") || it.isBlank() },
         location = json.getString("location"),
         distance = json.optString("distance"),
         tags = json.stringList("tags"),

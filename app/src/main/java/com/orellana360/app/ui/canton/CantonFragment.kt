@@ -5,15 +5,19 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.orellana360.app.data.Cantons
+import com.orellana360.app.R
 import com.orellana360.app.databinding.FragmentCantonBinding
+import com.orellana360.app.ui.tourism.TourismAdapter
+import com.orellana360.app.util.collectWhenStarted
 
-/** Pantalla placeholder de un cantón; recibe `cantonId` desde el menú principal. */
+/** Pantalla de un cantón: sus sitios turísticos y sus comunidades. Recibe `cantonId` desde el menú principal. */
 class CantonFragment : Fragment() {
 
     private var _binding: FragmentCantonBinding? = null
     private val binding get() = _binding!!
+    private val viewModel: CantonViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -31,10 +35,28 @@ class CantonFragment : Fragment() {
             findNavController().navigateUp()
         }
 
-        val canton = Cantons.byId(arguments?.getString("cantonId")) ?: return
+        val canton = viewModel.canton ?: return
         binding.ivCantonHeader.setImageResource(canton.imageRes)
         binding.ivCantonHeaderIcon.setImageResource(canton.iconRes)
         binding.tvCantonTitle.setText(canton.nameRes)
+
+        val attractionsAdapter = TourismAdapter { attraction ->
+            val bundle = Bundle().apply { putInt("attractionId", attraction.id) }
+            findNavController().navigate(R.id.action_canton_to_detail, bundle)
+        }
+        val communitiesAdapter = CommunityAdapter()
+        binding.rvCantonAttractions.adapter = attractionsAdapter
+        binding.rvCantonCommunities.adapter = communitiesAdapter
+
+        collectWhenStarted(viewModel.state) { state ->
+            if (state.loading) return@collectWhenStarted
+            attractionsAdapter.submitList(state.attractions)
+            communitiesAdapter.submitList(state.communities)
+            binding.tvCantonAttractionsEmpty.visibility =
+                if (state.attractions.isEmpty()) View.VISIBLE else View.GONE
+            binding.tvCantonCommunitiesEmpty.visibility =
+                if (state.communities.isEmpty()) View.VISIBLE else View.GONE
+        }
     }
 
     override fun onDestroyView() {

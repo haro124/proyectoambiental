@@ -81,33 +81,64 @@
             app:layout_constraintBottom_toBottomOf="@id/ivCantonHeader"
             app:layout_constraintStart_toStartOf="parent" />
 
+        <!-- Hoja con los sitios turísticos y las comunidades del cantón -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_home_sheet"
-            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="32dp"
+            android:paddingStart="16dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/cantonSheetAnchor">
 
             <TextView
+                style="@style/TextAppearance.Orellana360.SectionTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/canton_coming_soon"
-                android:textColor="@color/text_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:text="@string/canton_attractions" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCantonAttractions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
             <TextView
+                android:id="@+id/tvCantonAttractionsEmpty"
+                style="@style/TextAppearance.Orellana360.EmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/canton_no_attractions"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/TextAppearance.Orellana360.SectionTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:text="@string/canton_coming_soon_desc"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
+                android:layout_marginTop="24dp"
+                android:text="@string/canton_communities" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCantonCommunities"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+            <TextView
+                android:id="@+id/tvCantonCommunitiesEmpty"
+                style="@style/TextAppearance.Orellana360.EmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/canton_no_communities"
+                android:visibility="gone" />
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

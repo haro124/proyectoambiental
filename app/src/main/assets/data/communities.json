@@ -3,6 +3,7 @@
     "id": 1,
     "name": "Comunidad Waorani",
     "description": "Habitantes ancestrales del Yasuní. Conocidos por su profundo conocimiento del bosque y su resistencia cultural. Su lengua es una de las más distintivas de la Amazonía.",
+    "cantonId": null,
     "location": "Yasuní",
     "distance": "48 km",
     "tags": [
@@ -21,6 +22,7 @@
     "id": 2,
     "name": "Comunidad Shuar",
     "description": "Pueblo indígena conocido por su tradición guerrera y su relación espiritual con la selva. Reconocidos por su tejido y su cerámica.",
+    "cantonId": null,
     "location": "Vía Auca (por verificar)",
     "distance": "35 km",
     "tags": [
@@ -39,6 +41,7 @@
     "id": 3,
     "name": "Comunidad Kichwa",
     "description": "La comunidad más numerosa de la Amazonía ecuatoriana. Reconocidos por su música ancestral, medicina tradicional con plantas y su variada gastronomía amazónica.",
+    "cantonId": null,
     "location": "Río Napo",
     "distance": "12 km",
     "tags": [

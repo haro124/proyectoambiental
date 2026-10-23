@@ -19,6 +19,19 @@
         <item name="android:windowBackground">@color/splash_bg</item>
     </style>
 
+    <!-- Títulos de sección y estados vacíos de las hojas blancas (Cantón, Perfil) -->
+    <style name="TextAppearance.Orellana360.SectionTitle" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Orellana360.EmptyState" parent="">
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
     <!-- Barra inferior del menú: sin "píldora" de Material 3; la pestaña activa se marca en verde -->
     <style name="Widget.Orellana360.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/transparent</item>
