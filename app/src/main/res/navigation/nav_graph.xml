@@ -9,18 +9,7 @@
         android:id="@+id/homeFragment"
         android:name="com.orellana360.app.ui.home.HomeFragment"
         android:label="@string/nav_home"
-        tools:layout="@layout/fragment_home">
-        <action
-            android:id="@+id/action_home_to_map"
-            app:destination="@id/mapFragment" />
-        <action
-            android:id="@+id/action_home_to_tourism"
-            app:destination="@id/tourismFragment" />
-        <action
-            android:id="@+id/action_home_to_biodiversity"
-            app:destination="@id/biodiversityFragment" />
-
-    </fragment>
+        tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/mapFragment"
@@ -30,9 +19,6 @@
         <action
             android:id="@+id/action_map_to_detail"
             app:destination="@id/tourismDetailFragment" />
-        <action
-            android:id="@+id/action_map_to_tourism"
-            app:destination="@id/tourismFragment" />
     </fragment>
 
     <fragment
@@ -81,7 +67,5 @@
     <action
         android:id="@+id/action_global_canton"
         app:destination="@id/cantonFragment" />
-
-
 
 </navigation>

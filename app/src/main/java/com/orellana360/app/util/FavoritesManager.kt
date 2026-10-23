@@ -16,8 +16,4 @@ object FavoritesManager {
     }
 
     fun getFavorites(): Set<Int> = favoriteIds.toSet()
-
-    fun clear() {
-        favoriteIds.clear()
-    }
 }

@@ -38,8 +38,4 @@ object RatingsManager {
             else -> "Sin calificar"
         }
     }
-
-    fun reviewsOf(attractionId: Int): List<Review> = reviews[attractionId]?.toList() ?: emptyList()
-
-    fun clear() = reviews.clear()
 }

@@ -8,7 +8,6 @@ data class Attraction(
     val location: String,
     val distance: String,
     val rating: Double,
-    val imageRes: Int = 0,
     /** Carpeta dentro de assets/sitios que contiene las fotos del sitio. */
     val imageFolder: String = "",
     val latitude: Double = 0.0,
