@@ -11,18 +11,17 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.PagerSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.tabs.TabLayout
 import com.orellana360.app.R
-import com.orellana360.app.data.TourismRepository
 import com.orellana360.app.databinding.FragmentTourismDetailBinding
 import com.orellana360.app.model.Attraction
-import com.orellana360.app.util.FavoritesManager
-import com.orellana360.app.util.RatingsManager
 import com.orellana360.app.util.SiteImages
+import com.orellana360.app.util.collectWhenStarted
 
 /**
  * Ficha del atractivo turístico.
@@ -35,8 +34,10 @@ class TourismDetailFragment : Fragment() {
 
     private var _binding: FragmentTourismDetailBinding? = null
     private val binding get() = _binding!!
-    private var attractionId: Int = -1
-    private var isFavorite: Boolean = false
+    private val viewModel: TourismDetailViewModel by viewModels()
+
+    /** Las partes fijas de la ficha se pintan una sola vez por vista. */
+    private var contentBound = false
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -50,26 +51,41 @@ class TourismDetailFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        attractionId = arguments?.getInt("attractionId", -1) ?: -1
-        val attraction = TourismRepository.attraction(requireContext(), attractionId)
+        contentBound = false
 
         binding.toolbar.setNavigationOnClickListener {
             findNavController().navigateUp()
         }
 
-        if (attraction == null) {
+        collectWhenStarted(viewModel.state) { state -> render(state) }
+    }
+
+    private fun render(state: TourismDetailViewModel.UiState) {
+        if (state.notFound) {
             Toast.makeText(requireContext(), R.string.detail_not_found, Toast.LENGTH_SHORT).show()
             findNavController().navigateUp()
             return
         }
+        val attraction = state.attraction ?: return
 
-        isFavorite = FavoritesManager.isFavorite(attractionId)
-        updateFavoriteIcon()
+        if (!contentBound) {
+            bindContent(attraction)
+            contentBound = true
+        }
 
+        updateFavoriteIcon(state.isFavorite)
+        binding.tvDetailRating.text = state.ratingLabel
+        binding.tvReviewSummary.text = if (state.reviewCount == 0 || state.reviewAverage == null) {
+            getString(R.string.detail_no_reviews)
+        } else {
+            getString(R.string.review_summary, state.reviewCount, "%.1f".format(state.reviewAverage))
+        }
+    }
+
+    private fun bindContent(attraction: Attraction) {
         binding.toolbar.title = attraction.name
         binding.tvDetailName.text = attraction.name
         binding.tvDetailCategory.text = attraction.category
-        binding.tvDetailRating.text = RatingsManager.labelFor(attraction.id, attraction.rating)
 
         setupGallery(attraction)
         setupTabs()
@@ -82,8 +98,7 @@ class TourismDetailFragment : Fragment() {
         setupReviews()
 
         binding.btnFavorite.setOnClickListener {
-            isFavorite = FavoritesManager.toggleFavorite(attractionId)
-            updateFavoriteIcon()
+            viewModel.toggleFavorite()
         }
 
         binding.btnShare.setOnClickListener {
@@ -216,8 +231,6 @@ class TourismDetailFragment : Fragment() {
     }
 
     private fun setupReviews() {
-        updateReviewSummary()
-
         binding.btnSubmitReview.setOnClickListener {
             val stars = binding.ratingBarReview.rating
             if (stars <= 0f) {
@@ -229,30 +242,13 @@ class TourismDetailFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            RatingsManager.add(attractionId, stars, binding.etReviewComment.text.toString())
+            viewModel.submitReview(stars, binding.etReviewComment.text.toString())
             binding.ratingBarReview.rating = 0f
             binding.etReviewComment.text = null
-            updateReviewSummary()
-
-            val attraction = TourismRepository.attraction(requireContext(), attractionId)
-            if (attraction != null) {
-                binding.tvDetailRating.text =
-                    RatingsManager.labelFor(attraction.id, attraction.rating)
-            }
         }
     }
 
-    private fun updateReviewSummary() {
-        val count = RatingsManager.count(attractionId)
-        val average = RatingsManager.average(attractionId)
-        binding.tvReviewSummary.text = if (count == 0 || average == null) {
-            getString(R.string.detail_no_reviews)
-        } else {
-            getString(R.string.review_summary, count, "%.1f".format(average))
-        }
-    }
-
-    private fun updateFavoriteIcon() {
+    private fun updateFavoriteIcon(isFavorite: Boolean) {
         if (isFavorite) {
             binding.btnFavorite.setImageResource(R.drawable.ic_favorite)
         } else {

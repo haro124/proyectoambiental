@@ -6,11 +6,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.orellana360.app.R
-import com.orellana360.app.data.TourismRepository
 import com.orellana360.app.databinding.FragmentMapBinding
 import com.orellana360.app.model.Attraction
+import com.orellana360.app.util.collectWhenStarted
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.BoundingBox
@@ -30,6 +31,7 @@ class MapFragment : Fragment() {
 
     private var _binding: FragmentMapBinding? = null
     private val binding get() = _binding!!
+    private val viewModel: MapViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,12 +66,18 @@ class MapFragment : Fragment() {
             )
         }
 
-        val sites = TourismRepository.attractions(requireContext()).filter { it.latitude != 0.0 || it.longitude != 0.0 }
+        collectWhenStarted(viewModel.sites) { sites -> if (sites != null) showSites(sites) }
+    }
+
+    private fun showSites(sites: List<Attraction>) {
+        // El flujo se vuelve a emitir al volver a primer plano: no duplicar pines ni perder el encuadre del usuario.
+        if (binding.mapView.overlays.any { it is Marker }) return
         sites.forEach { addMarker(it) }
         if (sites.any { !it.coordinatesVerified }) {
             binding.tvMapHint.setText(R.string.map_hint_unverified)
         }
         frameMap(sites)
+        binding.mapView.invalidate()
     }
 
     private fun addMarker(attraction: Attraction) {

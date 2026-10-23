@@ -50,6 +50,10 @@ dependencies {
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("androidx.cardview:cardview:1.0.0")
+    // ViewModel + corrutinas (ya llegaban de forma transitiva por Navigation; se declaran porque el código las usa)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
+    implementation("androidx.fragment:fragment-ktx:1.6.2")
     // Mapa interactivo con OpenStreetMap (no requiere API key)
     implementation("org.osmdroid:osmdroid-android:6.1.18")
 }
