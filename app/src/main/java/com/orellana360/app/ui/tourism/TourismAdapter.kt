@@ -51,8 +51,7 @@ class TourismAdapter(
 
         /** Oculta la distancia mientras siga siendo un valor sin definir. */
         private fun Attraction.subtitle(): String =
-            if (distance.isBlank() || distance.startsWith("Por definir")) location
-            else "$location · $distance"
+            if (hasDefinedDistance()) "$location · $distance" else location
     }
 
     private class DiffCallback : DiffUtil.ItemCallback<Attraction>() {

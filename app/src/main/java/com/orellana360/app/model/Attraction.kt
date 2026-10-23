@@ -19,4 +19,8 @@ data class Attraction(
     val culture: String = "",
     val howToGet: String = "",
     val services: List<String> = emptyList()
-)
+) {
+    /** false mientras la distancia esté vacía o siga como "Por definir". */
+    fun hasDefinedDistance(): Boolean =
+        distance.isNotBlank() && !distance.startsWith("Por definir")
+}

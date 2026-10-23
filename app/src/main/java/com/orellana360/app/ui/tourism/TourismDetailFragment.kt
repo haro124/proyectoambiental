@@ -57,7 +57,11 @@ class TourismDetailFragment : Fragment() {
             findNavController().navigateUp()
         }
 
-        if (attraction == null) return
+        if (attraction == null) {
+            Toast.makeText(requireContext(), R.string.detail_not_found, Toast.LENGTH_SHORT).show()
+            findNavController().navigateUp()
+            return
+        }
 
         isFavorite = FavoritesManager.isFavorite(attractionId)
         updateFavoriteIcon()
@@ -159,11 +163,10 @@ class TourismDetailFragment : Fragment() {
         binding.tvDetailDescription.text = attraction.description
         binding.tvDetailLocation.text = "📍 ${attraction.location}"
 
-        val distance = attraction.distance
-        if (distance.isBlank() || distance.startsWith("Por definir")) {
-            binding.tvDetailDistance.text = "Distancia por definir"
+        binding.tvDetailDistance.text = if (attraction.hasDefinedDistance()) {
+            "A ${attraction.distance} del centro"
         } else {
-            binding.tvDetailDistance.text = "A $distance del centro"
+            "Distancia por definir"
         }
     }
 
