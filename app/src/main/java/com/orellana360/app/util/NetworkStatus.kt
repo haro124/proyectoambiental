@@ -1,0 +1,38 @@
+package com.orellana360.app.util
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+
+/** Estado de la conexión a internet (para avisar en pantallas que la necesitan, como el mapa). */
+object NetworkStatus {
+
+    fun isOnline(context: Context): Boolean {
+        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return false
+        val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    }
+
+    /** Emite el estado actual y cada cambio; se desregistra solo al dejar de observarse. */
+    fun onlineFlow(context: Context): Flow<Boolean> = callbackFlow {
+        val appContext = context.applicationContext
+        val manager = appContext.getSystemService(ConnectivityManager::class.java)
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                trySend(isOnline(appContext))
+            }
+
+            override fun onLost(network: Network) {
+                trySend(isOnline(appContext))
+            }
+        }
+        trySend(isOnline(appContext))
+        manager?.registerDefaultNetworkCallback(callback)
+        awaitClose { manager?.unregisterNetworkCallback(callback) }
+    }.distinctUntilChanged()
+}

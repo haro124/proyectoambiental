@@ -24,6 +24,7 @@
     <string name="nav_map">Mapa</string>
     <string name="map_title">Mapa Interactivo</string>
     <string name="map_hint">Toca un pin para abrir la ficha del sitio</string>
+    <string name="map_offline">Sin conexión: el mapa solo muestra las zonas que ya viste antes. Las fichas y la lista de sitios siguen funcionando.</string>
     <string name="map_hint_unverified">⚠ Ubicaciones aproximadas, aún no verificadas en campo. Toca un pin para abrir la ficha.</string>
 
     <!-- Secciones de la ficha del atractivo -->

@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import com.orellana360.app.R
 import com.orellana360.app.databinding.FragmentMapBinding
 import com.orellana360.app.model.Attraction
+import com.orellana360.app.util.NetworkStatus
 import com.orellana360.app.util.collectWhenStarted
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -67,6 +68,9 @@ class MapFragment : Fragment() {
         }
 
         collectWhenStarted(viewModel.sites) { sites -> if (sites != null) showSites(sites) }
+        collectWhenStarted(NetworkStatus.onlineFlow(requireContext())) { online ->
+            binding.tvMapOffline.visibility = if (online) View.GONE else View.VISIBLE
+        }
     }
 
     private fun showSites(sites: List<Attraction>) {

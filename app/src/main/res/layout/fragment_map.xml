@@ -27,6 +27,19 @@
         android:textColor="@color/text_secondary"
         android:textSize="12sp" />
 
+    <!-- Aviso visible solo sin internet -->
+    <TextView
+        android:id="@+id/tvMapOffline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/natural_yellow"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:text="@string/map_offline"
+        android:textColor="@color/black"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
     <org.osmdroid.views.MapView
         android:id="@+id/mapView"
         android:layout_width="match_parent"
