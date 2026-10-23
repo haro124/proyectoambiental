@@ -43,6 +43,7 @@
 
     </androidx.cardview.widget.CardView>
 
+    <!-- Los chips se generan desde Category (solo las categorías que tienen sitios) -->
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipGroupFilter"
         android:layout_width="match_parent"
@@ -50,66 +51,9 @@
         android:layout_marginHorizontal="12dp"
         android:layout_marginBottom="8dp"
         app:chipSpacing="8dp"
+        app:selectionRequired="true"
         app:singleLine="true"
-        app:singleSelection="true">
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipAll"
-            style="@style/Widget.Material3.Chip.Assist"
-            android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:checked="true"
-            android:text="@string/filter_all"
-            android:textColor="@color/soft_green"
-            android:textSize="12sp"
-            app:chipBackgroundColor="@color/chip_bg"
-            app:chipCornerRadius="15dp"
-            app:chipMinHeight="30dp"
-            app:chipStrokeColor="@color/card_border"
-            app:chipStrokeWidth="1dp" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipRivers"
-            style="@style/Widget.Material3.Chip.Assist"
-            android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:text="@string/filter_rivers"
-            android:textColor="@color/river_blue"
-            android:textSize="12sp"
-            app:chipBackgroundColor="@color/chip_bg"
-            app:chipCornerRadius="15dp"
-            app:chipMinHeight="30dp"
-            app:chipStrokeColor="@color/card_border"
-            app:chipStrokeWidth="1dp" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipForest"
-            style="@style/Widget.Material3.Chip.Assist"
-            android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:text="@string/filter_forest"
-            android:textColor="@color/light_green"
-            android:textSize="12sp"
-            app:chipBackgroundColor="@color/chip_bg"
-            app:chipCornerRadius="15dp"
-            app:chipMinHeight="30dp"
-            app:chipStrokeColor="@color/card_border"
-            app:chipStrokeWidth="1dp" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipCultural"
-            style="@style/Widget.Material3.Chip.Assist"
-            android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:text="@string/filter_cultural"
-            android:textColor="@color/natural_yellow"
-            android:textSize="12sp"
-            app:chipBackgroundColor="@color/chip_bg"
-            app:chipCornerRadius="15dp"
-            app:chipMinHeight="30dp"
-            app:chipStrokeColor="@color/card_border"
-            app:chipStrokeWidth="1dp" />
-    </com.google.android.material.chip.ChipGroup>
+        app:singleSelection="true" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvAttractions"

@@ -85,7 +85,7 @@ class TourismDetailFragment : Fragment() {
     private fun bindContent(attraction: Attraction) {
         binding.toolbar.title = attraction.name
         binding.tvDetailName.text = attraction.name
-        binding.tvDetailCategory.text = attraction.category
+        binding.tvDetailCategory.setText(attraction.category.labelRes)
 
         setupGallery(attraction)
         setupTabs()

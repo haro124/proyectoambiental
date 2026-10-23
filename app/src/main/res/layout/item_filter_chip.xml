@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chip de filtro por categoría en Atractivos; se infla desde TourismFragment. -->
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.Chip.Filter"
+    android:layout_width="wrap_content"
+    android:layout_height="30dp"
+    android:textColor="@color/soft_green"
+    android:textSize="12sp"
+    app:checkedIconVisible="false"
+    app:chipBackgroundColor="@color/filter_chip_bg"
+    app:chipCornerRadius="15dp"
+    app:chipMinHeight="30dp"
+    app:chipStrokeColor="@color/card_border"
+    app:chipStrokeWidth="1dp" />

@@ -84,7 +84,7 @@ class MapFragment : Fragment() {
         val marker = Marker(binding.mapView).apply {
             position = GeoPoint(attraction.latitude, attraction.longitude)
             title = attraction.name
-            subDescription = attraction.category
+            subDescription = getString(attraction.category.labelRes)
             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
             icon = androidx.core.content.ContextCompat.getDrawable(
                 requireContext(), R.drawable.ic_pin

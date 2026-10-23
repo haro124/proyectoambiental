@@ -33,7 +33,7 @@ class TourismAdapter(
         fun bind(attraction: Attraction) {
             binding.tvAttractionName.text = attraction.name
             binding.tvAttractionLocation.text = attraction.subtitle()
-            binding.tvAttractionTag.text = attraction.category
+            binding.tvAttractionTag.setText(attraction.category.labelRes)
             binding.tvAttractionRating.text =
                 RatingsManager.labelFor(attraction.id, attraction.rating)
 

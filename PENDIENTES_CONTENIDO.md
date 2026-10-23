@@ -8,7 +8,8 @@ Información que la app **no tiene** o que **falta verificar**. No se debe inven
 |---|---|
 | Todos (ILA KUCHA, ISHPINGO PAKCHA, Cavernas de Guami, Complejo turístico El Cristal) | Actividades, biodiversidad, cultura, cómo llegar, servicios, distancia y calificación base. Hoy dicen "Información pendiente de validación en campo." |
 | Todos | **Coordenadas GPS reales.** Las actuales son provisionales (`coordinatesVerified = false`), y la app muestra "Ubicación aproximada". |
-| Complejo turístico El Cristal | Confirmar el cantón. La suposición es Francisco de Orellana (Comunidad El Cristal, parroquia García Moreno), pero no se encontró una fuente sobre el complejo en sí. |
+| Todos | Confirmar la categoría asignada: Ila Kucha (laguna) e Ishpingo Pakcha (cascada) → Agua; Cavernas de Guami → Cavernas; El Cristal (complejo turístico) → Recreación. |
+| Complejo turístico El Cristal | Confirmar el cantón (`cantonId = francisco_orellana`). La suposición es Francisco de Orellana (Comunidad El Cristal, parroquia García Moreno), pero no se encontró una fuente sobre el complejo en sí. |
 
 ## Comunidades (`app/src/main/assets/data/communities.json`)
 

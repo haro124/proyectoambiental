@@ -2,6 +2,7 @@ package com.orellana360.app.data
 
 import android.content.Context
 import com.orellana360.app.model.Attraction
+import com.orellana360.app.model.Category
 import com.orellana360.app.model.Community
 import com.orellana360.app.model.Species
 import org.json.JSONArray
@@ -46,7 +47,8 @@ object TourismRepository {
         id = json.getInt("id"),
         name = json.getString("name"),
         description = json.getString("description"),
-        category = json.getString("category"),
+        category = Category.valueOf(json.getString("category")),
+        cantonId = json.getString("cantonId"),
         location = json.getString("location"),
         distance = json.optString("distance"),
         rating = json.optDouble("rating", 0.0),

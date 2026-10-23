@@ -4,7 +4,9 @@ data class Attraction(
     val id: Int,
     val name: String,
     val description: String,
-    val category: String,
+    val category: Category,
+    /** Id del cantón en [com.orellana360.app.data.Cantons]. */
+    val cantonId: String,
     val location: String,
     val distance: String,
     val rating: Double,

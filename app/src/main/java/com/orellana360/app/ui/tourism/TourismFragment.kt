@@ -12,6 +12,7 @@ import androidx.navigation.fragment.findNavController
 import com.google.android.material.chip.Chip
 import com.orellana360.app.R
 import com.orellana360.app.databinding.FragmentTourismBinding
+import com.orellana360.app.model.Category
 import com.orellana360.app.util.collectWhenStarted
 
 class TourismFragment : Fragment() {
@@ -53,11 +54,27 @@ class TourismFragment : Fragment() {
     }
 
     private fun setupFilters() {
-        binding.chipGroupFilter.setOnCheckedStateChangeListener { _, checkedIds ->
-            if (checkedIds.isNotEmpty()) {
-                val chip = binding.root.findViewById<Chip>(checkedIds[0])
-                viewModel.setCategory(chip.text.toString())
-            }
+        binding.chipGroupFilter.setOnCheckedStateChangeListener { group, checkedIds ->
+            val chip = checkedIds.firstOrNull()?.let { group.findViewById<Chip>(it) }
+            viewModel.setCategory(chip?.tag as? Category)
+        }
+        collectWhenStarted(viewModel.categories) { showCategoryChips(it) }
+    }
+
+    /** Chip "Todos" + uno por categoría con sitios; el filtro va por el enum, no por el texto. */
+    private fun showCategoryChips(categories: List<Category>) {
+        val group = binding.chipGroupFilter
+        if (group.childCount == categories.size + 1) return
+
+        group.removeAllViews()
+        val selected = viewModel.category.value
+        (listOf<Category?>(null) + categories).forEach { category ->
+            val chip = layoutInflater.inflate(R.layout.item_filter_chip, group, false) as Chip
+            chip.id = View.generateViewId()
+            chip.tag = category
+            chip.text = getString(category?.labelRes ?: R.string.filter_all)
+            group.addView(chip)
+            if (category == selected) group.check(chip.id)
         }
     }
 

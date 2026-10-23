@@ -8,9 +8,10 @@
     <string name="home_search">Buscar atractivo…</string>
     <string name="tourism_title">Atractivos Turísticos</string>
     <string name="filter_all">Todos</string>
-    <string name="filter_rivers">Ríos</string>
-    <string name="filter_forest">Bosque</string>
-    <string name="filter_cultural">Cultural</string>
+    <!-- Categorías de atractivos (model/Category.kt) -->
+    <string name="category_water">Agua</string>
+    <string name="category_caves">Cavernas</string>
+    <string name="category_recreation">Recreación</string>
     <string name="biodiversity_title">Biodiversidad</string>
     <string name="communities_title">Comunidades Culturales</string>
     <string name="detail_favorite">Favorito</string>
