@@ -40,4 +40,10 @@ object FavoritesManager {
     }
 
     fun getFavorites(): Set<Int> = _favorites.value
+
+    /** Borra todos los favoritos guardados en el teléfono (Ajustes de Perfil). */
+    fun clear() {
+        _favorites.value = emptySet()
+        prefs.edit().remove(KEY_IDS).apply()
+    }
 }

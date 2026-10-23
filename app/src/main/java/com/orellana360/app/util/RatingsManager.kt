@@ -33,6 +33,15 @@ object RatingsManager {
         prefs.edit().putString(KEY_REVIEWS, encode()).apply()
     }
 
+    /** Ids de los sitios que el usuario ya evaluó. */
+    fun ratedAttractionIds(): Set<Int> = reviews.filterValues { it.isNotEmpty() }.keys.toSet()
+
+    /** Borra todas las evaluaciones guardadas en el teléfono (Ajustes de Perfil). */
+    fun clear() {
+        reviews.clear()
+        prefs.edit().remove(KEY_REVIEWS).apply()
+    }
+
     fun count(attractionId: Int): Int = reviews[attractionId]?.size ?: 0
 
     /** Promedio de las evaluaciones del usuario, o null si el sitio aún no tiene ninguna. */
