@@ -53,6 +53,7 @@
     <string name="nav_map">Mapa</string>
     <string name="map_title">Mapa Interactivo</string>
     <string name="map_hint">Toca un pin para abrir la ficha del sitio</string>
+    <string name="map_hint_unverified">⚠ Ubicaciones aproximadas, aún no verificadas en campo. Toca un pin para abrir la ficha.</string>
     <string name="card_map">Mapa Interactivo</string>
     <string name="card_map_desc">Ubica los sitios turísticos</string>
 
@@ -71,6 +72,8 @@
     <string name="detail_review_needs_stars">Selecciona al menos una estrella.</string>
     <string name="detail_no_photos">Este sitio todavía no tiene fotos.</string>
     <string name="detail_no_map_app">No se encontró una app de mapas en el dispositivo.</string>
+    <string name="detail_coordinates_unverified">⚠ Ubicación aproximada, aún no verificada en campo.</string>
+    <string name="detail_location_pending">Ubicación por verificar</string>
     <string name="photo_counter">%1$d / %2$d</string>
     <string name="review_summary">%1$d evaluación(es) · promedio %2$s</string>
     <string name="detail_no_data">Sin información registrada por el momento.</string>

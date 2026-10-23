@@ -13,6 +13,8 @@ data class Attraction(
     val imageFolder: String = "",
     val latitude: Double = 0.0,
     val longitude: Double = 0.0,
+    /** true solo cuando las coordenadas se tomaron en campo; si no, son aproximadas. */
+    val coordinatesVerified: Boolean = false,
     val activities: List<String> = emptyList(),
     val biodiversity: List<String> = emptyList(),
     val culture: String = "",

@@ -70,6 +70,9 @@ class MapFragment : Fragment() {
 
         val sites = SampleData.attractions.filter { it.latitude != 0.0 || it.longitude != 0.0 }
         sites.forEach { addMarker(it) }
+        if (sites.any { !it.coordinatesVerified }) {
+            binding.tvMapHint.setText(R.string.map_hint_unverified)
+        }
         frameMap(sites)
     }
 

@@ -185,6 +185,15 @@ class TourismDetailFragment : Fragment() {
 
         val hasCoordinates = attraction.latitude != 0.0 || attraction.longitude != 0.0
         binding.btnOpenMap.visibility = if (hasCoordinates) View.VISIBLE else View.GONE
+
+        // Con coordenadas provisionales no se envía al turista a un punto que puede ser falso.
+        if (hasCoordinates && !attraction.coordinatesVerified) {
+            binding.tvCoordinatesWarning.visibility = View.VISIBLE
+            binding.btnOpenMap.isEnabled = false
+            binding.btnOpenMap.setText(R.string.detail_location_pending)
+            return
+        }
+
         binding.btnOpenMap.setOnClickListener {
             val label = Uri.encode(attraction.name)
             val uri = Uri.parse(
