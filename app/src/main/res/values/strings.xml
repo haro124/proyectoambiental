@@ -12,6 +12,10 @@
     <string name="category_caves">Cavernas</string>
     <string name="category_recreation">Recreación</string>
     <string name="biodiversity_title">Biodiversidad</string>
+    <string name="species_where_title">Dónde verla</string>
+    <string name="species_where_empty">Aún no se ha registrado en qué sitios turísticos se puede observar.</string>
+    <string name="species_not_found">No se encontró esta especie.</string>
+    <string name="species_facts">Estado de conservación: %1$s\nHábitat: %2$s\nAltitud: %3$s\nAvistamientos registrados: %4$d</string>
     <string name="detail_favorite">Favorito</string>
     <string name="detail_share">Compartir</string>
     <string name="detail_back">Volver</string>

@@ -26,3 +26,4 @@ Información que la app **no tiene** o que **falta verificar**. No se debe inven
 | Especie | Qué falta |
 |---|---|
 | Loro Amazónico, Jaguar, Ceibo | Fuente de los datos de avistamientos, altitud y estado de conservación. |
+| Loro Amazónico, Jaguar, Ceibo | **En qué sitios turísticos se observan** (`attractionIds` en `species.json`). Hoy está vacío; la ficha de la especie dice "Aún no se ha registrado en qué sitios turísticos se puede observar." |

@@ -7,7 +7,8 @@
     "status": "Vulnerable",
     "habitat": "Bosque tropical",
     "sightings": 142,
-    "altitude": "250 m"
+    "altitude": "250 m",
+    "attractionIds": []
   },
   {
     "id": 2,
@@ -17,7 +18,8 @@
     "status": "Casi Amenazado",
     "habitat": "Bosque denso",
     "sightings": 28,
-    "altitude": "300 m"
+    "altitude": "300 m",
+    "attractionIds": []
   },
   {
     "id": 3,
@@ -27,6 +29,7 @@
     "status": "Protegido",
     "habitat": "Bosque húmedo",
     "sightings": 210,
-    "altitude": "200 m"
+    "altitude": "200 m",
+    "attractionIds": []
   }
 ]

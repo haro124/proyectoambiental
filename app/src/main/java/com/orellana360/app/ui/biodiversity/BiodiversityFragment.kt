@@ -8,6 +8,8 @@ import android.view.inputmethod.EditorInfo
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import com.orellana360.app.R
 import com.orellana360.app.databinding.FragmentBiodiversityBinding
 import com.orellana360.app.util.collectWhenStarted
 
@@ -29,7 +31,10 @@ class BiodiversityFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val adapter = BiodiversityAdapter()
+        val adapter = BiodiversityAdapter { species ->
+            val bundle = Bundle().apply { putInt("speciesId", species.id) }
+            findNavController().navigate(R.id.action_biodiversity_to_species, bundle)
+        }
         binding.rvSpecies.adapter = adapter
         collectWhenStarted(viewModel.species) { adapter.submitList(it) }
 

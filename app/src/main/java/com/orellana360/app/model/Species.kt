@@ -9,5 +9,6 @@ data class Species(
     val habitat: String,
     val sightings: Int,
     val altitude: String,
-    val imageRes: Int = 0
+    /** Atractivos donde se ha registrado la especie; vacío hasta tener datos de campo. */
+    val attractionIds: List<Int> = emptyList()
 )

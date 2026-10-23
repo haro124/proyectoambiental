@@ -71,7 +71,10 @@ object TourismRepository {
         status = json.getString("status"),
         habitat = json.getString("habitat"),
         sightings = json.optInt("sightings"),
-        altitude = json.optString("altitude")
+        altitude = json.optString("altitude"),
+        attractionIds = json.optJSONArray("attractionIds")
+            ?.let { array -> List(array.length()) { array.getInt(it) } }
+            .orEmpty()
     )
 
     private fun parseCommunity(json: JSONObject) = Community(

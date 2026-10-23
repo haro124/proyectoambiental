@@ -5,11 +5,12 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.orellana360.app.R
 import com.orellana360.app.databinding.ItemSpeciesBinding
 import com.orellana360.app.model.Species
 
-class BiodiversityAdapter : ListAdapter<Species, BiodiversityAdapter.ViewHolder>(DiffCallback()) {
+class BiodiversityAdapter(
+    private val onItemClick: (Species) -> Unit
+) : ListAdapter<Species, BiodiversityAdapter.ViewHolder>(DiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemSpeciesBinding.inflate(
@@ -31,12 +32,8 @@ class BiodiversityAdapter : ListAdapter<Species, BiodiversityAdapter.ViewHolder>
             binding.tvSpeciesScientific.text = species.scientificName
             binding.tvSpeciesStatus.text = species.status
 
-            val iconRes = when (species.id) {
-                1 -> R.drawable.ic_parrot
-                2 -> R.drawable.ic_jaguar
-                else -> R.drawable.ic_leaf
-            }
-            binding.ivSpeciesIcon.setImageResource(iconRes)
+            binding.ivSpeciesIcon.setImageResource(species.iconRes())
+            binding.root.setOnClickListener { onItemClick(species) }
         }
     }
 
