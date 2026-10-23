@@ -48,6 +48,18 @@
     <string name="detail_not_found">No se encontró este sitio turístico.</string>
     <string name="detail_no_data">Sin información registrada por el momento.</string>
 
+    <!-- Onboarding (primera vez) -->
+    <string name="onboarding_title_1">Bienvenido a Orellana 360</string>
+    <string name="onboarding_body_1">Descubre los sitios turísticos, la naturaleza y las comunidades de los cuatro cantones de la provincia de Orellana.</string>
+    <string name="onboarding_title_2">Explora y guarda</string>
+    <string name="onboarding_body_2">Elige un cantón en Inicio, abre la ficha de un sitio, guárdalo con ♥ y deja tu evaluación. Todo queda guardado en tu teléfono.</string>
+    <string name="onboarding_title_3">Úsala sin conexión</string>
+    <string name="onboarding_body_3">Las fichas, las fotos y la lista de sitios funcionan sin internet. El mapa necesita conexión para cargar las zonas que aún no has visto.</string>
+    <string name="onboarding_step">%1$d / %2$d</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_start">Empezar</string>
+    <string name="onboarding_skip">Saltar</string>
+
     <!-- Menú principal -->
     <string name="nav_profile">Perfil</string>
     <string name="home_discover">Descubre</string>
