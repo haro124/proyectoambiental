@@ -35,10 +35,6 @@ class TourismFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.toolbar.setNavigationOnClickListener {
-            findNavController().navigateUp()
-        }
-
         adapter = TourismAdapter { attraction ->
             val bundle = Bundle().apply {
                 putInt("attractionId", attraction.id)

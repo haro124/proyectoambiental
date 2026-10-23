@@ -83,9 +83,6 @@
     <string name="home_discover">Descubre</string>
     <string name="home_orellana">ORELLANA</string>
     <string name="home_tagline">NATURALEZA  ·  CULTURA  ·  AVENTURA</string>
-    <string name="home_open_menu">Abrir menú</string>
-    <string name="home_search_desc">Buscar atractivos</string>
-    <string name="drawer_cantons">Cantones</string>
     <string name="canton_francisco_orellana">Francisco de Orellana</string>
     <string name="canton_aguarico">Aguarico</string>
     <string name="canton_sacha">La Joya de los Sachas</string>

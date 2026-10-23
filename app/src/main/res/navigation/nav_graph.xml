@@ -77,7 +77,7 @@
             app:argType="string" />
     </fragment>
 
-    <!-- Global: las tarjetas del menú y el menú lateral abren un cantón desde cualquier pantalla -->
+    <!-- Global: las tarjetas del menú principal abren un cantón -->
     <action
         android:id="@+id/action_global_canton"
         app:destination="@id/cantonFragment" />

@@ -9,7 +9,7 @@ import androidx.navigation.fragment.findNavController
 import com.orellana360.app.data.Cantons
 import com.orellana360.app.databinding.FragmentCantonBinding
 
-/** Pantalla placeholder de un cantón; recibe `cantonId` desde el menú principal o el menú lateral. */
+/** Pantalla placeholder de un cantón; recibe `cantonId` desde el menú principal. */
 class CantonFragment : Fragment() {
 
     private var _binding: FragmentCantonBinding? = null

@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/forest_green"
-        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:navigationIcon="@drawable/ic_map"
         app:navigationIconTint="@color/light_green"
         app:title="@string/map_title"
         app:titleTextColor="@color/pale_green" />

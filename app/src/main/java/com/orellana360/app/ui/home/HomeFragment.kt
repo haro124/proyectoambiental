@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
-import com.orellana360.app.MainActivity
 import com.orellana360.app.R
 import com.orellana360.app.data.Cantons
 import com.orellana360.app.databinding.FragmentHomeBinding
@@ -29,14 +28,6 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        binding.btnMenu.setOnClickListener {
-            (activity as? MainActivity)?.openDrawer()
-        }
-
-        binding.btnSearch.setOnClickListener {
-            it.findNavController().navigate(R.id.action_home_to_tourism)
-        }
 
         val cards = listOf(
             binding.cardCanton1,
