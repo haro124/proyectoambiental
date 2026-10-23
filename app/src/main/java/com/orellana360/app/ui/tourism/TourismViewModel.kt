@@ -29,11 +29,11 @@ class TourismViewModel(application: Application) : AndroidViewModel(application)
 
     /** Categorías que tienen al menos un sitio, en el orden del enum (para los chips). */
     val categories: StateFlow<List<Category>> =
-        all.map { list -> Category.entries.filter { c -> list.any { it.category == c } } }
+        all.map(::categoriesWithSites)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val attractions: StateFlow<List<Attraction>> =
-        combine(all, query, _category) { list, q, c -> list.filter { it.matches(q, c) } }
+        combine(all, query, _category, ::filterAttractions)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     init {
@@ -50,13 +50,5 @@ class TourismViewModel(application: Application) : AndroidViewModel(application)
 
     fun setCategory(value: Category?) {
         _category.value = value
-    }
-
-    private fun Attraction.matches(query: String, category: Category?): Boolean {
-        val q = query.lowercase()
-        val matchesQuery = q.isEmpty() ||
-                name.lowercase().contains(q) ||
-                description.lowercase().contains(q)
-        return matchesQuery && (category == null || this.category == category)
     }
 }

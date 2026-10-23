@@ -57,4 +57,8 @@ dependencies {
     implementation("androidx.fragment:fragment-ktx:1.6.2")
     // Mapa interactivo con OpenStreetMap (no requiere API key)
     implementation("org.osmdroid:osmdroid-android:6.1.18")
+
+    // Tests unitarios (solo JVM, no van en el APK). org.json real: el de android.jar es un stub.
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20231013")
 }

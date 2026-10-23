@@ -21,14 +21,7 @@ class BiodiversityViewModel(application: Application) : AndroidViewModel(applica
     private val query = MutableStateFlow("")
 
     val species: StateFlow<List<Species>> =
-        combine(all, query) { list, q ->
-            val text = q.lowercase()
-            list.filter {
-                text.isEmpty() ||
-                        it.name.lowercase().contains(text) ||
-                        it.scientificName.lowercase().contains(text)
-            }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        combine(all, query, ::filterSpecies).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     init {
         viewModelScope.launch {

@@ -24,21 +24,30 @@ object TourismRepository {
     @Volatile private var communities: List<Community>? = null
 
     fun attractions(context: Context): List<Attraction> =
-        attractions ?: load(context, "attractions.json", ::parseAttraction).also { attractions = it }
+        attractions ?: parseAttractions(read(context, "attractions.json")).also { attractions = it }
 
     fun attraction(context: Context, id: Int): Attraction? =
         attractions(context).find { it.id == id }
 
     fun species(context: Context): List<Species> =
-        species ?: load(context, "species.json", ::parseSpecies).also { species = it }
+        species ?: parseSpecies(read(context, "species.json")).also { species = it }
 
     fun communities(context: Context): List<Community> =
-        communities ?: load(context, "communities.json", ::parseCommunity).also { communities = it }
+        communities ?: parseCommunities(read(context, "communities.json")).also { communities = it }
 
-    private fun <T> load(context: Context, file: String, parse: (JSONObject) -> T): List<T> {
-        val text = context.applicationContext.assets.open("$BASE/$file")
+    private fun read(context: Context, file: String): String =
+        context.applicationContext.assets.open("$BASE/$file")
             .bufferedReader(Charsets.UTF_8)
             .use { it.readText() }
+
+    // Lectura de JSON separada de Android para poder probarla en tests unitarios.
+    internal fun parseAttractions(text: String): List<Attraction> = parseArray(text, ::parseAttraction)
+
+    internal fun parseSpecies(text: String): List<Species> = parseArray(text, ::parseSpeciesItem)
+
+    internal fun parseCommunities(text: String): List<Community> = parseArray(text, ::parseCommunity)
+
+    private fun <T> parseArray(text: String, parse: (JSONObject) -> T): List<T> {
         val array = JSONArray(text)
         return List(array.length()) { parse(array.getJSONObject(it)) }
     }
@@ -63,7 +72,7 @@ object TourismRepository {
         services = json.stringList("services")
     )
 
-    private fun parseSpecies(json: JSONObject) = Species(
+    private fun parseSpeciesItem(json: JSONObject) = Species(
         id = json.getInt("id"),
         name = json.getString("name"),
         scientificName = json.getString("scientificName"),

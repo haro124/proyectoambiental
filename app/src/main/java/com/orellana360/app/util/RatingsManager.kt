@@ -25,13 +25,13 @@ object RatingsManager {
         if (::prefs.isInitialized) return
         prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         reviews.clear()
-        reviews.putAll(decode(prefs.getString(KEY_REVIEWS, null)))
+        decode(prefs.getString(KEY_REVIEWS, null)).forEach { (id, list) -> reviews[id] = list.toMutableList() }
     }
 
     fun add(attractionId: Int, rating: Float, comment: String) {
         reviews.getOrPut(attractionId) { mutableListOf() }
             .add(Review(rating, comment.trim()))
-        prefs.edit().putString(KEY_REVIEWS, encode()).apply()
+        prefs.edit().putString(KEY_REVIEWS, encode(reviews)).apply()
     }
 
     /** Ids de los sitios que el usuario ya evaluó. */
@@ -65,22 +65,22 @@ object RatingsManager {
     }
 
     /** {"<id>": [{"rating": 4.5, "comment": "..."}]} */
-    private fun encode(): String = JSONObject().apply {
-        reviews.forEach { (id, list) ->
+    internal fun encode(data: Map<Int, List<Review>>): String = JSONObject().apply {
+        data.forEach { (id, list) ->
             put(id.toString(), JSONArray().apply {
                 list.forEach { put(JSONObject().put("rating", it.rating.toDouble()).put("comment", it.comment)) }
             })
         }
     }.toString()
 
-    private fun decode(raw: String?): Map<Int, MutableList<Review>> {
+    internal fun decode(raw: String?): Map<Int, List<Review>> {
         if (raw.isNullOrBlank()) return emptyMap()
         return try {
             val json = JSONObject(raw)
             json.keys().asSequence().mapNotNull { key ->
                 val id = key.toIntOrNull() ?: return@mapNotNull null
                 val array = json.getJSONArray(key)
-                id to MutableList(array.length()) {
+                id to List(array.length()) {
                     val item = array.getJSONObject(it)
                     Review(item.getDouble("rating").toFloat(), item.optString("comment"))
                 }

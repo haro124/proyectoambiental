@@ -95,4 +95,19 @@ Solo los mapas del Mapa usan internet (OpenStreetMap, vía osmdroid). Todo lo de
 
 ## Tests
 
-Aún no hay tests automatizados (ver la T22 del plan de reordenamiento).
+Son tests unitarios de JVM: JUnit 4 y `org.json`. No necesitan emulador.
+
+```bash
+gradle testDebugUnitTest   # resultados: app/build/reports/tests/testDebugUnitTest/index.html
+```
+
+Qué prueban:
+- **Lectura de los JSON** (`TourismRepositoryTest`). Además valida los datos reales de `assets/data/`:
+  - que no haya ids repetidos;
+  - que los `cantonId` existan y que exista la carpeta de fotos de cada sitio;
+  - que las especies apunten a atractivos existentes.
+- **Filtros** de Atractivos y Biodiversidad.
+- **Guardado de evaluaciones** (codificar y decodificar), incluido el caso de datos dañados.
+- **La regla de "Distancia por definir".**
+
+Conviene correrlos después de editar los JSON: detectan errores de datos antes de compilar la app.
