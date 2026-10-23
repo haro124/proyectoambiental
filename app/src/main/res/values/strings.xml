@@ -68,7 +68,6 @@
     <string name="detail_review_hint">Escribe tu comentario sobre el sitio…</string>
     <string name="detail_send_review">Enviar evaluación</string>
     <string name="detail_no_reviews">Aún no hay evaluaciones de este sitio.</string>
-    <string name="detail_review_thanks">¡Gracias por tu evaluación!</string>
     <string name="detail_review_needs_stars">Selecciona al menos una estrella.</string>
     <string name="detail_no_photos">Este sitio todavía no tiene fotos.</string>
     <string name="detail_no_map_app">No se encontró una app de mapas en el dispositivo.</string>

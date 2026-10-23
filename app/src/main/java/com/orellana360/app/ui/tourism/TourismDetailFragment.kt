@@ -227,12 +227,6 @@ class TourismDetailFragment : Fragment() {
                 binding.tvDetailRating.text =
                     RatingsManager.labelFor(attraction.id, attraction.rating)
             }
-
-            Toast.makeText(
-                requireContext(),
-                R.string.detail_review_thanks,
-                Toast.LENGTH_SHORT
-            ).show()
         }
     }
 
