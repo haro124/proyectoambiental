@@ -60,5 +60,7 @@
     <string name="canton_no_communities">Aún no hay comunidades registradas en este cantón.</string>
     <string name="community_activities">Actividades: %1$s</string>
     <string name="profile_title">Perfil</string>
+    <string name="favorites_title">Mis favoritos</string>
+    <string name="favorites_empty">Aún no tienes favoritos. Toca ♥ en la ficha de un sitio para guardarlo aquí.</string>
     <string name="profile_coming_soon_desc">Próximamente podrás gestionar tus favoritos, evaluaciones y preferencias desde aquí.</string>
 </resources>
