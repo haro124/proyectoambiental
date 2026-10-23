@@ -61,6 +61,27 @@
         android:label="@string/biodiversity_title"
         tools:layout="@layout/fragment_biodiversity" />
 
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.orellana360.app.ui.profile.ProfileFragment"
+        android:label="@string/profile_title"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/cantonFragment"
+        android:name="com.orellana360.app.ui.canton.CantonFragment"
+        android:label="@string/canton_label"
+        tools:layout="@layout/fragment_canton">
+        <argument
+            android:name="cantonId"
+            app:argType="string" />
+    </fragment>
+
+    <!-- Global: las tarjetas del menú y el menú lateral abren un cantón desde cualquier pantalla -->
+    <action
+        android:id="@+id/action_global_canton"
+        app:destination="@id/cantonFragment" />
+
 
 
 </navigation>

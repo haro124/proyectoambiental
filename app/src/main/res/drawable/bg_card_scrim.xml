@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Degradado inferior de las tarjetas del menú: hace legible el texto blanco sobre la foto. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:centerY="0.45"
+        android:startColor="@color/transparent"
+        android:centerColor="@color/transparent"
+        android:endColor="@color/menu_card_scrim" />
+</shape>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablets: cabecera más alta; la cuadrícula se limita a home_grid_max_width y queda centrada. -->
+<resources>
+    <dimen name="home_hero_height">340dp</dimen>
+</resources>

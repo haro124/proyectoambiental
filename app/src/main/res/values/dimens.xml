@@ -14,4 +14,8 @@
     <dimen name="margin_large">24dp</dimen>
     <dimen name="chip_height">32dp</dimen>
     <dimen name="bottom_nav_height">56dp</dimen>
+
+    <!-- Menú principal -->
+    <dimen name="home_hero_height">270dp</dimen>
+    <dimen name="home_grid_max_width">560dp</dimen>
 </resources>

@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.orellana360.app.data.SampleData
 import com.orellana360.app.databinding.FragmentBiodiversityBinding
 
@@ -28,6 +29,10 @@ class BiodiversityFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.toolbar.setNavigationOnClickListener {
+            findNavController().navigateUp()
+        }
 
         adapter = BiodiversityAdapter()
         binding.rvSpecies.adapter = adapter

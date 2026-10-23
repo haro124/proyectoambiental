@@ -23,4 +23,12 @@
     <color name="favorite_active">#ff4444</color>
     <color name="chip_bg">#1e4a28</color>
     <color name="chip_active_bg">#2e6035</color>
+
+    <!-- Menú principal (rediseño según la referencia) -->
+    <color name="menu_green">#1B7A45</color>
+    <color name="menu_nav_inactive">#8A908C</color>
+    <color name="menu_sheet_bg">#F5F6F4</color>
+    <color name="menu_card_scrim">#D9101810</color>
+    <color name="menu_hero_scrim">#66000000</color>
+    <color name="menu_chevron_bg">#59FFFFFF</color>
 </resources>

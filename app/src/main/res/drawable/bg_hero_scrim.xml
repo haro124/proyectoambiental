@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Oscurece levemente la foto de cabecera para que se lean los íconos y el título. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:startColor="@color/menu_hero_scrim"
+        android:centerColor="@color/transparent"
+        android:endColor="@color/menu_hero_scrim" />
+</shape>

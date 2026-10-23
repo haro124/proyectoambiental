@@ -10,9 +10,16 @@
         <item name="android:statusBarColor">@color/deep_forest</item>
         <item name="android:navigationBarColor">@color/nav_bg</item>
         <item name="android:windowBackground">@color/deep_forest</item>
+        <!-- La barra de estado es clara (deep_forest = blanco): íconos oscuros para que se vean -->
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.Orellana360.Splash" parent="Theme.Orellana360">
         <item name="android:windowBackground">@color/splash_bg</item>
+    </style>
+
+    <!-- Barra inferior del menú: sin "píldora" de Material 3; la pestaña activa se marca en verde -->
+    <style name="Widget.Orellana360.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/transparent</item>
     </style>
 </resources>
