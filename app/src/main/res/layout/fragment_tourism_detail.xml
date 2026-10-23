@@ -47,8 +47,7 @@
                     android:layout_gravity="center"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_compass"
-                    android:visibility="gone"
-                    android:contentDescription="" />
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/tvPhotoIndicator"
@@ -153,8 +152,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_compass"
-                            android:contentDescription="" />
+                            android:src="@drawable/ic_compass" />
 
                         <TextView
                             android:id="@+id/tvDetailLocation"

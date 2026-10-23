@@ -16,6 +16,16 @@
     <string name="species_where_empty">Aún no se ha registrado en qué sitios turísticos se puede observar.</string>
     <string name="species_not_found">No se encontró esta especie.</string>
     <string name="species_facts">Estado de conservación: %1$s\nHábitat: %2$s\nAltitud: %3$s\nAvistamientos registrados: %4$d</string>
+    <string name="detail_label">Detalle</string>
+    <string name="detail_share_text">¡Descubre %1$s en Orellana 360!\n%2$s</string>
+    <string name="detail_location_value">📍 %1$s</string>
+    <string name="detail_distance_value">A %1$s del centro</string>
+    <string name="detail_distance_pending">Distancia por definir</string>
+    <string name="location_with_distance">%1$s · %2$s</string>
+    <string name="rating_value">★ %1$.1f</string>
+    <string name="rating_none">Sin calificar</string>
+    <string name="biodiversity_search">Buscar especie…</string>
+    <string name="bullet_arrow" translatable="false">→</string>
     <string name="detail_favorite">Favorito</string>
     <string name="detail_share">Compartir</string>
     <string name="detail_back">Volver</string>
@@ -45,7 +55,10 @@
     <string name="detail_coordinates_unverified">⚠ Ubicación aproximada, aún no verificada en campo.</string>
     <string name="detail_location_pending">Ubicación por verificar</string>
     <string name="photo_counter">%1$d / %2$d</string>
-    <string name="review_summary">%1$d evaluación(es) · promedio %2$s</string>
+    <plurals name="review_summary">
+        <item quantity="one">%1$d evaluación · promedio %2$.1f</item>
+        <item quantity="other">%1$d evaluaciones · promedio %2$.1f</item>
+    </plurals>
     <string name="detail_not_found">No se encontró este sitio turístico.</string>
     <string name="detail_no_data">Sin información registrada por el momento.</string>
 

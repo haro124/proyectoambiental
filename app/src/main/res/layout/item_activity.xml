@@ -10,7 +10,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:paddingEnd="8dp"
-        android:text="→"
+        android:importantForAccessibility="no"
+        android:text="@string/bullet_arrow"
         android:textColor="@color/light_green"
         android:textSize="13sp" />
 

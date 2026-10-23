@@ -35,7 +35,7 @@ class TourismAdapter(
             binding.tvAttractionLocation.text = attraction.subtitle()
             binding.tvAttractionTag.setText(attraction.category.labelRes)
             binding.tvAttractionRating.text =
-                RatingsManager.labelFor(attraction.id, attraction.rating)
+                RatingsManager.labelFor(binding.root.context, attraction.id, attraction.rating)
 
             val cover = SiteImages.coverFor(binding.root.context, attraction.imageFolder)
             if (cover != null) {
@@ -51,7 +51,11 @@ class TourismAdapter(
 
         /** Oculta la distancia mientras siga siendo un valor sin definir. */
         private fun Attraction.subtitle(): String =
-            if (hasDefinedDistance()) "$location · $distance" else location
+            if (hasDefinedDistance()) {
+                binding.root.context.getString(R.string.location_with_distance, location, distance)
+            } else {
+                location
+            }
     }
 
     private class DiffCallback : DiffUtil.ItemCallback<Attraction>() {

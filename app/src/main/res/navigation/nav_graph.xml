@@ -34,7 +34,7 @@
     <fragment
         android:id="@+id/tourismDetailFragment"
         android:name="com.orellana360.app.ui.tourism.TourismDetailFragment"
-        android:label="Detalle"
+        android:label="@string/detail_label"
         tools:layout="@layout/fragment_tourism_detail">
         <argument
             android:name="attractionId"

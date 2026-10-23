@@ -62,7 +62,7 @@ class TourismDetailViewModel(
     }
 
     private fun withRatings(state: UiState): UiState = state.copy(
-        ratingLabel = RatingsManager.labelFor(attractionId, state.attraction?.rating ?: 0.0),
+        ratingLabel = RatingsManager.labelFor(getApplication(), attractionId, state.attraction?.rating ?: 0.0),
         reviewCount = RatingsManager.count(attractionId),
         reviewAverage = RatingsManager.average(attractionId)
     )

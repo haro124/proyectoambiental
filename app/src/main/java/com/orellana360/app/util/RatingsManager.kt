@@ -2,6 +2,7 @@ package com.orellana360.app.util
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.orellana360.app.R
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -54,12 +55,12 @@ object RatingsManager {
      * Texto de calificación para la lista y la ficha: promedio de las evaluaciones
      * del usuario si existen, si no el rating base del dato, y si tampoco hay, "Sin calificar".
      */
-    fun labelFor(attractionId: Int, baseRating: Double): String {
+    fun labelFor(context: Context, attractionId: Int, baseRating: Double): String {
         val average = average(attractionId)
         return when {
-            average != null -> "\u2605 %.1f".format(average)
-            baseRating > 0.0 -> "\u2605 %.1f".format(baseRating)
-            else -> "Sin calificar"
+            average != null -> context.getString(R.string.rating_value, average)
+            baseRating > 0.0 -> context.getString(R.string.rating_value, baseRating.toFloat())
+            else -> context.getString(R.string.rating_none)
         }
     }
 

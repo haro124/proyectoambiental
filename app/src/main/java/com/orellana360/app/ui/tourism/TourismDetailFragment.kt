@@ -78,7 +78,9 @@ class TourismDetailFragment : Fragment() {
         binding.tvReviewSummary.text = if (state.reviewCount == 0 || state.reviewAverage == null) {
             getString(R.string.detail_no_reviews)
         } else {
-            getString(R.string.review_summary, state.reviewCount, "%.1f".format(state.reviewAverage))
+            resources.getQuantityString(
+                R.plurals.review_summary, state.reviewCount, state.reviewCount, state.reviewAverage
+            )
         }
     }
 
@@ -106,10 +108,10 @@ class TourismDetailFragment : Fragment() {
                 type = "text/plain"
                 putExtra(
                     Intent.EXTRA_TEXT,
-                    "¡Descubre ${attraction.name} en Orellana 360!\n${attraction.description}"
+                    getString(R.string.detail_share_text, attraction.name, attraction.description)
                 )
             }
-            startActivity(Intent.createChooser(shareIntent, "Compartir"))
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.detail_share)))
         }
     }
 
@@ -176,12 +178,12 @@ class TourismDetailFragment : Fragment() {
 
     private fun bindInfo(attraction: Attraction) {
         binding.tvDetailDescription.text = attraction.description
-        binding.tvDetailLocation.text = "📍 ${attraction.location}"
+        binding.tvDetailLocation.text = getString(R.string.detail_location_value, attraction.location)
 
         binding.tvDetailDistance.text = if (attraction.hasDefinedDistance()) {
-            "A ${attraction.distance} del centro"
+            getString(R.string.detail_distance_value, attraction.distance)
         } else {
-            "Distancia por definir"
+            getString(R.string.detail_distance_pending)
         }
     }
 
