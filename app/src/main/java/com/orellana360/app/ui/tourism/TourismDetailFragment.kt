@@ -245,6 +245,7 @@ class TourismDetailFragment : Fragment() {
             viewModel.submitReview(stars, binding.etReviewComment.text.toString())
             binding.ratingBarReview.rating = 0f
             binding.etReviewComment.text = null
+            Toast.makeText(requireContext(), R.string.detail_review_saved, Toast.LENGTH_SHORT).show()
         }
     }
 

@@ -9,6 +9,7 @@
     <!-- Sin copias de seguridad: allowBackup cubre Android 8-11 y dataExtractionRules
          también bloquea la transferencia entre dispositivos en Android 12+. -->
     <application
+        android:name=".OrellanaApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"

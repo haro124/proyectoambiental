@@ -1,21 +1,36 @@
 package com.orellana360.app.util
 
+import android.content.Context
+import android.content.SharedPreferences
+import org.json.JSONArray
+import org.json.JSONObject
+
 /**
- * Guarda las evaluaciones que el usuario deja en la ficha de cada atractivo.
- *
- * Sigue el mismo patrón en memoria que [FavoritesManager]: los datos se pierden
- * al cerrar la app. Cuando el proyecto tenga backend o base local, este objeto
- * es el único punto que hay que cambiar.
+ * Guarda en el teléfono (SharedPreferences, como JSON) las evaluaciones que el usuario
+ * deja en la ficha de cada atractivo: sobreviven al cierre de la app.
+ * Se inicializa una vez en [com.orellana360.app.OrellanaApp].
  */
 object RatingsManager {
 
+    private const val PREFS = "ratings"
+    private const val KEY_REVIEWS = "reviews"
+
     data class Review(val rating: Float, val comment: String)
 
+    private lateinit var prefs: SharedPreferences
     private val reviews = mutableMapOf<Int, MutableList<Review>>()
+
+    fun init(context: Context) {
+        if (::prefs.isInitialized) return
+        prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        reviews.clear()
+        reviews.putAll(decode(prefs.getString(KEY_REVIEWS, null)))
+    }
 
     fun add(attractionId: Int, rating: Float, comment: String) {
         reviews.getOrPut(attractionId) { mutableListOf() }
             .add(Review(rating, comment.trim()))
+        prefs.edit().putString(KEY_REVIEWS, encode()).apply()
     }
 
     fun count(attractionId: Int): Int = reviews[attractionId]?.size ?: 0
@@ -36,6 +51,33 @@ object RatingsManager {
             average != null -> "\u2605 %.1f".format(average)
             baseRating > 0.0 -> "\u2605 %.1f".format(baseRating)
             else -> "Sin calificar"
+        }
+    }
+
+    /** {"<id>": [{"rating": 4.5, "comment": "..."}]} */
+    private fun encode(): String = JSONObject().apply {
+        reviews.forEach { (id, list) ->
+            put(id.toString(), JSONArray().apply {
+                list.forEach { put(JSONObject().put("rating", it.rating.toDouble()).put("comment", it.comment)) }
+            })
+        }
+    }.toString()
+
+    private fun decode(raw: String?): Map<Int, MutableList<Review>> {
+        if (raw.isNullOrBlank()) return emptyMap()
+        return try {
+            val json = JSONObject(raw)
+            json.keys().asSequence().mapNotNull { key ->
+                val id = key.toIntOrNull() ?: return@mapNotNull null
+                val array = json.getJSONArray(key)
+                id to MutableList(array.length()) {
+                    val item = array.getJSONObject(it)
+                    Review(item.getDouble("rating").toFloat(), item.optString("comment"))
+                }
+            }.toMap()
+        } catch (e: org.json.JSONException) {
+            // Datos dañados: se empieza de cero en lugar de cerrar la app.
+            emptyMap()
         }
     }
 }
