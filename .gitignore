@@ -21,3 +21,9 @@ build/
 /kotlin-profile
 /android
 /.tmp
+
+# Carpetas locales que no forman parte del código
+/notifications/
+/.ua/
+# Fotos originales: la app usa las versiones reducidas de app/src/main/assets/sitios
+/sitiosturisticos/
