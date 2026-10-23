@@ -80,6 +80,8 @@ Cuando un sitio tenga coordenadas tomadas en campo, se pone `coordinatesVerified
 
 ## Verificación sin conexión (modo avión)
 
+**Decisión sobre el mapa:** no se precargan tiles. La política de uso de OpenStreetMap prohíbe descargarlos en bloque, así que el mapa solo guarda en caché las zonas que el usuario ya vio con internet. Si en el futuro se consigue un archivo `.mbtiles` con licencia para uso offline, se puede empaquetar y usar con osmdroid.
+
 Solo los mapas del Mapa usan internet (OpenStreetMap, vía osmdroid). Todo lo demás es local. Para probar:
 
 1. Abrir la app con internet y entrar al Mapa una vez, para que guarde la zona en caché.

@@ -27,3 +27,5 @@ build/
 /.ua/
 # Fotos originales: la app usa las versiones reducidas de app/src/main/assets/sitios
 /sitiosturisticos/
+# Fotos originales de la referencia del menú: la app usa las versiones reducidas de res/drawable-nodpi
+/imagenes del menu/
